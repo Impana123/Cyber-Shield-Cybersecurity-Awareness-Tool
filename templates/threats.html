@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-4 space-y-8">
+    <div class="text-center">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900">Cyber Threat Knowledge Hub</h1>
+        <p class="text-slate-600 mt-2">Learn about prevalent online threats, attack vectors, and defensive best practices.</p>
+    </div>
+
+    <div class="space-y-6">
+        {% for topic in topics %}
+        <div class="bg-white border rounded-xl shadow-sm p-6 space-y-4">
+            <h2 class="text-xl font-bold text-slate-900">{{ topic.title }}</h2>
+            <p class="text-slate-600 text-sm">{{ topic.summary }}</p>
+            <div>
+                <h4 class="text-xs uppercase font-semibold text-slate-400 mb-2">Defensive Best Practices</h4>
+                <ul class="list-disc list-inside space-y-1 text-sm text-slate-700">
+                    {% for tip in topic.tips %}
+                    <li>{{ tip }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

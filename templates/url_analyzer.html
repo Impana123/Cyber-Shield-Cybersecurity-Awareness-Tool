@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-4">
+    <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900">URL Safety Inspector</h1>
+        <p class="text-slate-600 mt-2">Evaluate link indicators, protocol security, and common spoofing techniques.</p>
+    </div>
+
+    <!-- Submission Form -->
+    <form method="POST" action="{{ url_for('url_analyzer') }}" class="mb-8">
+        <div class="flex shadow-sm rounded-lg overflow-hidden border">
+            <input type="text" name="url" value="{{ url_input }}" 
+                   placeholder="Enter a URL to inspect (e.g. http://paypal-verify.account-update.xyz)" 
+                   class="flex-1 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white" required>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 transition">
+                Inspect URL
+            </button>
+        </div>
+    </form>
+
+    <!-- Inspection Results -->
+    {% if result %}
+    <div class="bg-white border rounded-xl shadow-sm p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b pb-4 gap-4">
+            <div>
+                <span class="text-xs uppercase font-semibold text-slate-400">Target Host</span>
+                <p class="text-lg font-mono font-medium text-slate-800 break-all">{{ result.hostname or 'N/A' }}</p>
+            </div>
+            <div>
+                <span class="px-3 py-1 rounded-full text-sm font-semibold 
+                    {% if result.badge_color == 'danger' %} bg-red-100 text-red-700
+                    {% elif result.badge_color == 'warning' %} bg-yellow-100 text-yellow-700
+                    {% else %} bg-green-100 text-green-700 {% endif %}">
+                    {{ result.status }} (Score: {{ result.risk_score }}/100)
+                </span>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-md font-semibold text-slate-800 mb-3">Diagnostic Findings</h3>
+            {% if result.findings %}
+                <div class="space-y-3">
+                    {% for finding in result.findings %}
+                    <div class="p-4 rounded-lg border-l-4 
+                        {% if finding.severity == 'high' %} border-red-500 bg-red-50 text-red-900
+                        {% elif finding.severity == 'medium' %} border-yellow-500 bg-yellow-50 text-yellow-900
+                        {% else %} border-blue-500 bg-blue-50 text-blue-900 {% endif %}">
+                        <p class="font-semibold text-sm">{{ finding.indicator }}</p>
+                        <p class="text-xs mt-1 text-slate-700">{{ finding.description }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="p-4 bg-green-50 border border-green-200 rounded-lg text-green-800 text-sm">
+                    No immediate red flags detected by heuristic checks. Always practice caution before entering sensitive details.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

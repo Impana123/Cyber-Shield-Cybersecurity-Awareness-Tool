@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-4">
+    <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900">Cybersecurity Awareness Quiz</h1>
+        <p class="text-slate-600 mt-2">Test your ability to spot phishing attempts and security threats.</p>
+    </div>
+
+    <div id="quiz-container" class="bg-white border rounded-xl shadow-sm p-6 space-y-6">
+        <div id="question-box">
+            <span id="question-progress" class="text-xs font-semibold text-blue-600 uppercase">Question 1 of 3</span>
+            <h2 id="question-text" class="text-lg font-bold text-slate-900 mt-1 mb-4"></h2>
+            <div id="options-list" class="space-y-3"></div>
+        </div>
+        <div id="result-box" class="hidden text-center space-y-4">
+            <h2 class="text-2xl font-bold text-slate-900">Quiz Completed!</h2>
+            <p id="score-display" class="text-lg text-slate-700"></p>
+            <button onclick="restartQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2 rounded-lg transition">
+                Retake Quiz
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

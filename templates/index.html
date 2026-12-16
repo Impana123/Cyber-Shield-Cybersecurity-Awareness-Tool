@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="space-y-12">
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-slate-900 to-blue-950 text-white rounded-2xl p-8 md:p-12 shadow-lg">
+        <div class="max-w-3xl">
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">
+                Navigate the Web Safely with <span class="text-blue-400">Cyber Shield</span>
+            </h1>
+            <p class="text-slate-300 text-lg mb-8">
+                Your interactive cybersecurity awareness companion. Inspect suspicious links, evaluate password hygiene, detect phishing indicators, and master online threat prevention.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="{{ url_for('url_analyzer') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg shadow transition">
+                    Inspect a URL
+                </a>
+                <a href="{{ url_for('password_check') }}" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold px-6 py-3 rounded-lg transition">
+                    Check Password Strength
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Tools Grid -->
+    <div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">Security Assessment Tools</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl border shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-4 font-bold text-xl">🔗</div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">URL Safety Inspector</h3>
+                <p class="text-slate-600 text-sm mb-4">Analyze URLs for homograph spoofing, direct IP hosts, suspicious TLDs, and obfuscation tricks.</p>
+                <a href="{{ url_for('url_analyzer') }}" class="text-blue-600 hover:underline text-sm font-semibold">Launch Inspector &rarr;</a>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-4 font-bold text-xl">🔑</div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">Password Hygiene</h3>
+                <p class="text-slate-600 text-sm mb-4">Evaluate password entropy, length, character complexity, and resistance against common breaches.</p>
+                <a href="{{ url_for('password_check') }}" class="text-blue-600 hover:underline text-sm font-semibold">Test Password &rarr;</a>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-4 font-bold text-xl">✉️</div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">Phishing Detector</h3>
+                <p class="text-slate-600 text-sm mb-4">Analyze suspicious email text or headers for artificial urgency and credential harvesting tactics.</p>
+                <a href="{{ url_for('email_analyzer') }}" class="text-blue-600 hover:underline text-sm font-semibold">Analyze Email &rarr;</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
